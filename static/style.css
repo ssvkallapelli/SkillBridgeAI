@@ -1,0 +1,174 @@
+body {
+
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(135deg,
+                #0f2027,
+                #203a43,
+                #2c5364);
+
+    color: white;
+
+    min-height: 100vh;
+}
+
+.main {
+
+    width: 80%;
+    margin: auto;
+
+    text-align: center;
+
+    padding-top: 60px;
+}
+
+h1 {
+
+    font-size: 65px;
+
+    margin-bottom: 10px;
+
+    color: #00e5ff;
+
+    text-shadow: 0 0 20px #00e5ff;
+}
+
+.subtitle {
+
+    font-size: 22px;
+
+    margin-bottom: 50px;
+
+    color: #dfefff;
+}
+
+.chat-box {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 40px;
+}
+
+input {
+
+    width: 60%;
+
+    padding: 18px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    font-size: 16px;
+
+    outline: none;
+
+    background: rgba(255,255,255,0.15);
+
+    color: white;
+
+    backdrop-filter: blur(10px);
+}
+
+input::placeholder {
+
+    color: #ddd;
+}
+
+button {
+
+    padding: 18px 30px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: #00c6ff;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+
+    background: #0072ff;
+
+    transform: scale(1.05);
+}
+
+#responseBox {
+
+    width: 80%;
+
+    margin: auto;
+
+    background: rgba(255,255,255,0.12);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+
+    text-align: left;
+
+    line-height: 1.8;
+
+    font-size: 18px;
+}
+.roadmap-section {
+
+    margin-top: 50px;
+
+    background: rgba(255,255,255,0.1);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    width: 60%;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.roadmap-section h2 {
+
+    color: #00e5ff;
+}
+.interview-section {
+
+    margin-top: 50px;
+
+    background: rgba(255,255,255,0.1);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    width: 60%;
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.interview-section h2 {
+
+    color: #00e5ff;
+}

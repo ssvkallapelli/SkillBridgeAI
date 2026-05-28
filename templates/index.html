@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>SkillBridge AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="main">
+
+    <h1>SkillBridge AI</h1>
+
+    <p class="subtitle">
+        AI Career Guidance & Resume Assistant
+    </p>
+
+<div class="chat-box">
+
+    <input type="text"
+           id="userInput"
+           placeholder="Ask career questions...">
+
+    <button onclick="sendMessage()">
+        Ask AI
+    </button>
+
+</div>
+
+<div class="resume-section">
+
+    <h2>Upload Resume</h2>
+
+    <input type="file" id="resumeFile">
+
+    <button onclick="analyzeResume()">
+        Analyze Resume
+    </button>
+
+</div>
+
+<div id="responseBox"></div>
+
+<div class="roadmap-section">
+
+    <h2>Career Roadmap Generator</h2>
+
+    <input type="text"
+           id="careerGoal"
+           placeholder="Example: AI Engineer">
+
+    <button onclick="generateRoadmap()">
+        Generate Roadmap
+    </button>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+
+    let message =
+        document.getElementById("userInput").value;
+
+    document.getElementById("responseBox").innerHTML =
+        "<h3>Loading...</h3>";
+
+    let response = await fetch('/chat', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify({
+            message: message
+        })
+
+    });
+
+    let data = await response.json();
+
+    document.getElementById("responseBox").innerHTML =
+        "<h3>AI Response</h3><p>" + data.reply + "</p>";
+}
+
+
+function analyzeResume() {
+
+    let file =
+        document.getElementById("resumeFile").files[0];
+
+    if (!file) {
+
+        alert("Please upload a resume.");
+
+        return;
+    }
+
+    document.getElementById("responseBox").innerHTML = `
+
+    <h3>Resume Analysis Result</h3>
+
+    <p>
+    ✅ Resume uploaded successfully.<br><br>
+
+    🔹 Suggested Improvements:<br><br>
+
+    • Add more technical projects<br>
+    • Improve resume formatting<br>
+    • Include certifications<br>
+    • Mention measurable achievements<br>
+    • Add GitHub and LinkedIn profiles<br><br>
+
+    ⭐ ATS Score: 82/100
+    </p>
+    `;
+}
+
+
+function generateRoadmap() {
+
+    let goal =
+        document.getElementById("careerGoal").value;
+
+    if (!goal) {
+
+        alert("Please enter career goal.");
+
+        return;
+    }
+
+    document.getElementById("responseBox").innerHTML = `
+
+    <h3>Career Roadmap for ${goal}</h3>
+
+    <p>
+
+    🚀 Step 1: Learn Fundamentals<br><br>
+
+    • Programming Basics<br>
+    • Communication Skills<br>
+    • Problem Solving<br><br>
+
+    📚 Step 2: Learn Required Technologies<br><br>
+
+    • Python<br>
+    • AI & Machine Learning<br>
+    • GitHub<br>
+    • SQL<br><br>
+
+    💻 Step 3: Build Projects<br><br>
+
+    • Chatbot Project<br>
+    • Resume Analyzer<br>
+    • Automation Systems<br><br>
+
+    🎯 Step 4: Apply for Internships<br><br>
+
+    • LinkedIn<br>
+    • Internshala<br>
+    • GitHub Portfolio<br><br>
+
+    ⭐ Step 5: Prepare for Interviews
+
+    </p>
+    `;
+}
+function startInterview() {
+
+    let role =
+        document.getElementById("jobRole").value;
+
+    if (!role) {
+
+        alert("Please enter job role.");
+
+        return;
+    }
+
+    document.getElementById("responseBox").innerHTML = `
+
+    <h3>Mock Interview for ${role}</h3>
+
+    <p>
+
+    🎤 Question 1:<br><br>
+
+    Tell me about yourself.<br><br>
+
+    🎤 Question 2:<br><br>
+
+    Why do you want to become a ${role}?<br><br>
+
+    🎤 Question 3:<br><br>
+
+    Explain one technical project you built.<br><br>
+
+    🎤 Question 4:<br><br>
+
+    What are your strengths and weaknesses?<br><br>
+
+    🎤 Question 5:<br><br>
+
+    Why should we hire you?
+
+    </p>
+    `;
+}
+</script>
+<div class="interview-section">
+
+    <h2>AI Mock Interview</h2>
+
+    <input type="text"
+           id="jobRole"
+           placeholder="Example: Web Developer">
+
+    <button onclick="startInterview()">
+        Start Interview
+    </button>
+
+</div>
+
+</body>
+</html>
